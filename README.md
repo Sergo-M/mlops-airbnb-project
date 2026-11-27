@@ -10,8 +10,12 @@
 
 - `01_training.ipynb` - читаем данные, обрабатываем признаки и обучаем модель
 - `02_pipeline.ipynb` - собираем Pipeline, сохраняем и загружаем модель
+- `train.py` - обучение без Jupyter
+- `Dockerfile.train` - образ обучения
+- `compose.yaml` - запуск контейнера
+- `.dockerignore` - файлы для сборки образа
 - `requirements.txt` - зависимости
-- `artifacts/` - сохраненная модель
+- `artifacts/` - сохраненная модель и метрики
 - `README.md` - описание задачи и настройка
 - `.env.example` - шаблон настроек S3
 - `.gitignore` - исключения для окружений, секретов и артефактов
@@ -57,6 +61,30 @@ jupyter lab
 Пропуски в числах заполняем медианой train, категории кодируем OneHotEncoder. Обработку настраиваем только на train, к test применяем готовые преобразования
 
 В `02_pipeline.ipynb` сохраняем Pipeline в `artifacts/model.pkl`, затем загружаем его и получаем прогноз без повторного обучения
+
+Для обучения без Jupyter вместо `jupyter lab` запускаем:
+
+```bash
+python train.py
+```
+
+После обучения модель лежит в `artifacts/model.pkl`, метрики - в `artifacts/metrics.json`
+
+## Запуск через Docker
+
+После настройки `.env` запускаем:
+
+```bash
+docker compose up --build
+```
+
+Контейнер `train` читает данные из S3, обучает Pipeline, выводит метрики и завершает работу. Модель и `metrics.json` сохраняются в volume `model-data`
+
+Удалить контейнер можно так, volume с моделью сохранится:
+
+```bash
+docker compose down
+```
 
 ## Результат
 

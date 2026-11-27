@@ -1,0 +1,13 @@
+name: mlops-airbnb-project
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    env_file: .env
+    environment:
+      MODEL_PATH: /artifacts/model.pkl
+    volumes:
+      - model-data:/artifacts
+volumes:
+  model-data:
