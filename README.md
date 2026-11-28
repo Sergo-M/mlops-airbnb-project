@@ -11,8 +11,10 @@
 - `01_training.ipynb` - читаем данные, обрабатываем признаки и обучаем модель
 - `02_pipeline.ipynb` - собираем Pipeline, сохраняем и загружаем модель
 - `train.py` - обучение без Jupyter
-- `Dockerfile.train` - образ обучения
-- `compose.yaml` - запуск контейнера
+- `api.py` - API для получения прогноза
+- `Dockerfile.train`, `Dockerfile.api` - образы обучения и API
+- `compose.yaml` - запуск контейнеров
+- `request.json` - пример запроса
 - `.dockerignore` - файлы для сборки образа
 - `requirements.txt` - зависимости
 - `artifacts/` - сохраненная модель и метрики
@@ -62,13 +64,14 @@ jupyter lab
 
 В `02_pipeline.ipynb` сохраняем Pipeline в `artifacts/model.pkl`, затем загружаем его и получаем прогноз без повторного обучения
 
-Для обучения без Jupyter вместо `jupyter lab` запускаем:
+Для запуска без Jupyter вместо `jupyter lab` используем:
 
 ```bash
 python train.py
+python -m uvicorn api:app --host 127.0.0.1 --port 8000
 ```
 
-После обучения модель лежит в `artifacts/model.pkl`, метрики - в `artifacts/metrics.json`
+После обучения модель лежит в `artifacts/model.pkl`, метрики - в `artifacts/metrics.json`. API загружает эту модель при старте и использует ее для прогнозов
 
 ## Запуск через Docker
 
@@ -78,13 +81,25 @@ python train.py
 docker compose up --build
 ```
 
-Контейнер `train` читает данные из S3, обучает Pipeline, выводит метрики и завершает работу. Модель и `metrics.json` сохраняются в volume `model-data`
+Сначала контейнер `train` читает данные из S3, обучает Pipeline, выводит метрики и завершает работу. Модель и `metrics.json` сохраняются в volume `model-data`. После успешного завершения `train` стартует API с этой моделью
 
-Удалить контейнер можно так, volume с моделью сохранится:
+Отправим пример запроса из другого терминала:
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict \
+  -H 'Content-Type: application/json' \
+  --data-binary @request.json
+```
+
+API вернет прогноз цены в поле `prediction`
+
+Остановить контейнеры можно так, volume с моделью сохранится:
 
 ```bash
 docker compose down
 ```
+
+Если нужно обучить модель заново, останавливаем контейнеры и повторяем `docker compose up --build`
 
 ## Результат
 
