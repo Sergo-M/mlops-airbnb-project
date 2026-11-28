@@ -1,4 +1,6 @@
 *
 !requirements.txt
 !train.py
+!api.py
 !Dockerfile.train
+!Dockerfile.api
