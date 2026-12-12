@@ -5,6 +5,10 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .pytest_cache/
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
 .env
 .env.*
 !.env.example
