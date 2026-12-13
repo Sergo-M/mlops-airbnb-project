@@ -12,6 +12,8 @@
 - `02_pipeline.ipynb` - собираем Pipeline, сохраняем и загружаем модель
 - `03_mlflow.ipynb` - записываем эксперименты и сравниваем параметры
 - `requirements-mlflow.txt` - зависимости для MLflow
+- `tests/` - тесты подготовки данных, Pipeline и API
+- `requirements-test.txt` - зависимости для тестов
 - `train.py` - обучение без Jupyter
 - `api.py` - API для получения прогноза
 - `Dockerfile.train`, `Dockerfile.api` - образы обучения и API
@@ -99,6 +101,15 @@ pip install -r requirements-mlflow.txt
 В Jupyter открываем `03_mlflow.ipynb`. Два набора параметров сравниваем на июне, обучаясь на марте. Параметры основной модели оставляем прежними, для итоговой проверки обучаем ее на марте и июне и считаем метрики на сентябре
 
 MLflow сохраняет параметры, метрики и обученные Pipeline локально: история в `mlflow.db`, артефакты в `mlruns/`. Отдельный сервер не нужен
+
+## Тесты
+
+```bash
+pip install -r requirements-test.txt
+pytest
+```
+
+Тесты используют маленькие данные и mock S3. Полное обучение, ключи S3 и запущенный Docker не нужны
 
 ## Результат
 
