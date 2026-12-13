@@ -14,6 +14,7 @@
 - `requirements-mlflow.txt` - зависимости для MLflow
 - `tests/` - тесты подготовки данных, Pipeline и API
 - `requirements-test.txt` - зависимости для тестов
+- `.github/workflows/tests.yml` - запуск тестов в GitHub Actions
 - `train.py` - обучение без Jupyter
 - `api.py` - API для получения прогноза
 - `Dockerfile.train`, `Dockerfile.api` - образы обучения и API
@@ -110,6 +111,10 @@ pytest
 ```
 
 Тесты используют маленькие данные и mock S3. Полное обучение, ключи S3 и запущенный Docker не нужны
+
+## CI
+
+GitHub Actions запускает те же тесты при push и pull_request на Python 3.12. Для проверки не нужны Docker, данные из S3, ключи или MLflow-сервер
 
 ## Результат
 
