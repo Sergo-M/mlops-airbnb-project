@@ -15,6 +15,9 @@
 - `tests/` - тесты подготовки данных, Pipeline и API
 - `requirements-test.txt` - зависимости для тестов
 - `.github/workflows/tests.yml` - запуск тестов в GitHub Actions
+- `app.py` - анализ и сравнение прогнозов в Streamlit
+- `examples/` - CSV с примерами прогнозов
+- `requirements-streamlit.txt` - зависимости для Streamlit
 - `train.py` - обучение без Jupyter
 - `api.py` - API для получения прогноза
 - `Dockerfile.train`, `Dockerfile.api` - образы обучения и API
@@ -115,6 +118,19 @@ pytest
 ## CI
 
 GitHub Actions запускает те же тесты при push и pull_request на Python 3.12. Для проверки не нужны Docker, данные из S3, ключи или MLflow-сервер
+
+## Streamlit
+
+```bash
+pip install -r requirements-streamlit.txt
+streamlit run app.py
+```
+
+В приложении смотрим число объектов, статистику, распределение и квантили прогнозов. Можно сравнить базовую и новую выборки
+
+Для своих данных выбираем «Свои CSV» и загружаем файл со столбцом `prediction`. Базовая выборка необязательна. Если есть столбец `price`, приложение посчитает MAE и RMSE по заполненным истинным ценам
+
+По умолчанию открываются примеры из `examples/`: по 1000 прогнозов для июня и сентября одной моделью, обученной на марте. API и S3 для приложения не нужны
 
 ## Результат
 
